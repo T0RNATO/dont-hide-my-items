@@ -4,7 +4,6 @@ import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.BundleMouseActions;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.BundleItem;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
@@ -32,7 +31,7 @@ public abstract class BundleMouseActionsMixin {
         if (selectedItem == -1 || !Minecraft.getInstance().hasShiftDown()) return;
         int numItems = BundleItem.getNumberOfItemsToShow(itemStack);
 
-        int updated = Mth.clamp(selectedItem + (wheel.get() * 8), 0, numItems - 1);
+        int updated = Math.clamp(selectedItem + (wheel.get() * 8L), 0, numItems - 1);
 
         if (updated != selectedItem) this.toggleSelectedBundleItem(itemStack, slotIndex, updated);
         cir.setReturnValue(true);
